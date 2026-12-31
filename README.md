@@ -28,6 +28,7 @@
   * 支援 Progressive Web App (PWA) 規範，內建 `Service Worker` 與 `manifest.json`，支援離線記錄與安裝至桌面。
 * **🐦 FxEmbed 推文媒體檢視器 (`/fx-embed/`)**
   * 專為 X / Twitter 推文設計的媒體檢視器，利用 FixTweet/FxTwitter API 輕鬆解析並預覽推文中的高畫質圖片與影片。
+  * 當 FxTwitter 查無資料時（敏感／年齡限制推文常回 404），自動改用 VxTwitter API 備援解析。
 
 ---
 
@@ -59,11 +60,13 @@
 
 維護入口時，先用 GitHub API 確認公開儲存庫的 `has_pages` 與 Pages 設定中的 `html_url`、發布狀態，再同步更新 `index.html` 與本表格；本站不在瀏覽器端動態呼叫 GitHub API。
 
-首頁連結回歸測試（Python 標準函式庫，無需額外安裝）：
+回歸測試（Python 標準函式庫，需要 Node 時會自動跳過該組測試，無需額外安裝）：
 
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+涵蓋首頁連結，以及 `fx-embed` 的 VxTwitter 備援正規化（直接載入頁面內的純函數區塊驗證，離線執行、不呼叫外部 API）。
 
 主頁瀏覽器測試共用音樂播放器已有的 Playwright 開發依賴（正式網站仍為純靜態）：
 
