@@ -1,0 +1,140 @@
+/* ═══ 紅葉帖 · 推文卡 · 卷軸 · 直書資訊條 · 本文 · 媒體幀 · 敏感遮罩 · 外部媒體 ═══ */
+/* ═══════════════ 推文卡 ═══════════════ */
+/* 卡片刻意不用 backdrop-filter：底色已 88–94% 不透明，模糊幾乎看不出來，
+   但背後的落葉動畫會逼瀏覽器每一幀重算整張卡片的模糊層，代價很大。 */
+.art{
+  display:none;position:relative;
+  background:linear-gradient(165deg,rgba(43,25,20,.94),rgba(30,17,14,.97));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);
+  animation:rise .45s ease;
+}
+.art.on{display:grid;grid-template-columns:58px 1fr}
+
+/* — 掛軸式直書資訊條 — */
+.spine{
+  border-right:1px solid var(--line-kin);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  display:flex;align-items:center;justify-content:flex-start;gap:16px;
+  padding:26px 0;letter-spacing:.30em;
+  color:var(--kin);font-size:.8rem;user-select:none;
+}
+.spine .no{font-family:var(--serif);font-weight:700}
+.spine .dot{width:5px;height:5px;border-radius:50%;background:var(--momiji);opacity:.75;letter-spacing:0}
+.spine .pg{color:var(--ink-dim)}
+.spine-mobile{display:none;justify-content:space-between;align-items:center;padding:12px 20px 0;color:var(--kin);font-size:.78rem;letter-spacing:.16em}
+.spine-mobile .pg{color:var(--ink-dim)}
+
+.art-main{min-width:0;padding:22px 24px 26px}
+
+.byline{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;
+  border:1px solid var(--line-kin);background:radial-gradient(circle at 32% 28%,#4a2b21,#2a1712);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--kin);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.byline .who{min-width:0}
+.author-name{font-weight:700;font-size:1.02rem}
+.author-name a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line-kin)}
+.author-name a:hover{color:var(--kin)}
+.handle{color:var(--ink-dim);font-size:.82rem;font-weight:400;margin-left:7px}
+.workmeta{color:var(--ink-dim);font-size:.78rem;display:flex;gap:12px;flex-wrap:wrap}
+.seals{margin-left:auto;display:flex;gap:8px}
+.seal{
+  font-family:var(--serif);font-weight:900;font-size:.8rem;line-height:1;
+  padding:7px 8px;border-radius:7px;transform:rotate(3deg);letter-spacing:.1em;
+  background:linear-gradient(150deg,#d5503a,#9e2a1e);color:#ffefe6;
+  box-shadow:inset 0 0 0 1.5px rgba(255,236,220,.3);
+}
+.seal.grey{background:linear-gradient(150deg,#6b5449,#4d3b33);color:#f0e6df;transform:rotate(-3deg)}
+
+/* — 推文本文（明朝體引文）— */
+.quote{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.02rem,2.7vw,1.16rem);line-height:1.9;letter-spacing:.02em;
+  margin:18px 0 6px;padding:2px 2px 2px 26px;position:relative;
+  white-space:pre-wrap;word-break:break-word;
+  max-height:210px;overflow:hidden;transition:max-height .3s ease;
+}
+.quote::before{
+  content:"「";position:absolute;left:-4px;top:-6px;
+  font-size:1.7em;color:var(--kin);opacity:.5;pointer-events:none;
+}
+.quote.open{max-height:2600px;overflow-y:auto}
+.quote.fade:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,rgba(28,16,13,.97))}
+.quote a{color:var(--momiji);text-decoration:none;border-bottom:1px dotted rgba(226,96,63,.5)}
+.quote a:hover{color:var(--kin);border-bottom-color:var(--line-kin)}
+.quote-toggle{display:none;margin:6px auto 0;color:var(--kin);background:none;border:none;cursor:pointer;font-size:.82rem;letter-spacing:.2em}
+.quote-toggle.on{display:block}
+.quote-toggle:hover{color:var(--momiji)}
+
+/* — 媒體格 — */
+.stage-wrap{position:relative;margin-top:18px}
+.frames{display:grid;gap:9px}
+.frames.n1{grid-template-columns:1fr}
+.frames.n2{grid-template-columns:1fr 1fr}
+.frames.n3,.frames.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.frames.n3 .frame:first-child{grid-row:1 / 3}
+.frame{
+  position:relative;background:#0d0806;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-md);
+  transition:border-color .2s;
+}
+.frame:hover{border-color:rgba(232,184,109,.42)}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover;display:block;min-height:170px;max-height:520px}
+.frame img{cursor:zoom-in}
+.frames.n1 .frame img,.frames.n1 .frame video{max-height:600px;object-fit:contain;background:#0a0605}
+.frame .fno{
+  position:absolute;top:10px;left:10px;z-index:2;pointer-events:none;
+  font-family:var(--serif);font-weight:700;font-size:.74rem;letter-spacing:.14em;
+  color:var(--kin);background:rgba(12,7,5,.75);border:1px solid var(--line-kin);
+  padding:3px 11px;border-radius:999px;
+}
+.fmeta{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px;pointer-events:none}
+.fmeta span{
+  background:rgba(12,7,5,.75);border:1px solid var(--line);color:var(--ink);
+  font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:7px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.fmeta span.warn{color:#f6c76a;border-color:rgba(232,184,109,.45)}
+.fdl{
+  position:absolute;bottom:10px;right:10px;z-index:2;
+  background:rgba(12,7,5,.78);border:1px solid var(--line-kin);color:var(--ink);
+  padding:6px 12px;border-radius:9px;font-size:.8rem;font-weight:600;
+  text-decoration:none;opacity:0;transition:opacity .2s,background .2s;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.fdl:hover{background:rgba(201,71,44,.85);color:#fff}
+.frame:hover .fdl,.frame:focus-within .fdl{opacity:1}
+.frame.vid .fdl{bottom:auto;top:46px;right:10px}
+@media (hover:none){.fdl{opacity:1}}
+.fail{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:200px;padding:24px;color:var(--ink-dim);text-align:center;gap:6px;
+}
+.fail .ico{font-size:1.9rem}
+
+.gate{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:14px;
+  align-items:center;justify-content:center;text-align:center;border-radius:var(--r-md);
+  background:rgba(20,13,11,.6);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+}
+.gate p{font-size:.92rem;color:#ffdfd0;letter-spacing:.1em}
+
+.external{margin-top:12px}
+.external iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r-md)}
+
+/* — 標籤 — */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags:empty{display:none}
+.tag{
+  font-size:.8rem;color:var(--momiji);text-decoration:none;
+  border:1px solid rgba(226,96,63,.35);border-radius:999px;padding:4px 12px;
+  background:rgba(226,96,63,.07);transition:background .2s,color .2s;
+}
+.tag:hover{background:rgba(226,96,63,.18);color:#ffd8c6}
+
+/* — 操作列 — */
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-kin)}

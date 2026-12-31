@@ -29,6 +29,7 @@
 * **🐦 FxEmbed 推文媒體檢視器 (`/fx-embed/`)**
   * 專為 X / Twitter 推文設計的媒體檢視器，利用 FixTweet/FxTwitter API 輕鬆解析並預覽推文中的高畫質圖片與影片。
   * 當 FxTwitter 查無資料時（敏感／年齡限制推文常回 404），自動改用 VxTwitter API 備援解析。
+  * 頁面已拆成 `index.html` + `styles/*.css` + `js/*.js`（ES module），詳見 `fx-embed/README.md`。
 
 ---
 
@@ -66,7 +67,7 @@
 python3 -m unittest discover -s tests
 ```
 
-涵蓋首頁連結，以及 `fx-embed` 的 VxTwitter 備援正規化（直接載入頁面內的純函數區塊驗證，離線執行、不呼叫外部 API）。
+涵蓋首頁連結，以及 `fx-embed` 的分檔結構（樣式／模組引用是否完整）、VxTwitter 備援接線與正規化行為（直接 import `fx-embed/js/` 的上線模組驗證，離線執行、不呼叫外部 API）。分檔說明與維護要點見 `fx-embed/README.md`。
 
 主頁瀏覽器測試共用音樂播放器已有的 Playwright 開發依賴（正式網站仍為純靜態）：
 
@@ -103,8 +104,11 @@ rushiaismywaifu.github.io/
 │   └── index.html
 ├── discord-quest/              # 🎮 Discord Quests 探索器
 │   └── index.html
-├── fx-embed/                   # 🐦 FxEmbed X/Twitter 推文檢視器
-│   └── index.html
+├── fx-embed/                   # 🐦 FxEmbed X/Twitter 推文檢視器（已分檔）
+│   ├── index.html              #   只剩標記
+│   ├── README.md               #   檔案結構與維護要點
+│   ├── styles/                 #   base.css / viewer.css / overlay.css
+│   └── js/                     #   13 個 ES module（app.js 為進入點）
 ├── guess/                      # 🎲 猜數字小遊戲
 │   └── index.html
 ├── minimalist-notes/           # 📝 極簡筆記本 (PWA)
